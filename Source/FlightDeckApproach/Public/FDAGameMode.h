@@ -39,6 +39,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category="Wind", meta=(EditCondition="!bRandomWind")) float FixedGustKt = 0.f;
 	// En RANDOM llueve si la ráfaga sorteada es al menos esta
 	UPROPERTY(EditDefaultsOnly, Category="Wind") float RandomRainGustKt = 5.f;
+	// Cielo: nublado desde este viento base; con lluvia, tormenta completa
+	UPROPERTY(EditDefaultsOnly, Category="Weather") float OvercastWindKt = 10.f;
+	UPROPERTY(EditDefaultsOnly, Category="Weather") float OvercastGloom = 0.6f;
 	// Nombre del nivel del menú (ej. MainMenu). Vacío = el botón hace Retry
 	UPROPERTY(EditDefaultsOnly, Category="Flow") FName MainMenuLevelName;
 

@@ -6,6 +6,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "FDASaveGame.h"
 #include "TimerManager.h"
+#include "WeatherMood.h"
+#include "EngineUtils.h"
 #include "PauseMenuWidget.h"
 
 void AFDAGameMode::RestartPlayer(AController* NewPlayer)
@@ -112,6 +114,14 @@ void AFDAGameMode::ConfigureWind()
 	// GUSTY siempre llueve; RANDOM solo con ráfagas fuertes
 	Wind->SetRain(Preset == EWindPreset::Gusty
 		|| (Preset == EWindPreset::Random && Wind->GetGustKt() >= RandomRainGustKt));
+	
+	// Cielo según el clima: despejado, nublado o tormenta
+	const float Gloom = Wind->IsRaining() ? 1.f: (Wind->GetBaseSpeedKt() >= OvercastWindKt ? OvercastGloom : 0.f);
+	
+	for (TActorIterator<AWeatherMood> It(GetWorld()); It; ++It)
+	{
+		It->ApplyWeather(Gloom);
+	}
 	
 	UE_LOG(LogTemp, Warning, TEXT("WIND %03.0f / %.0f KT  gust +%.0f"),
 		FRotator::ClampAxis(Wind->GetBaseFromDeg()), Wind->GetBaseSpeedKt(), Wind->GetGustKt());
