@@ -173,9 +173,11 @@ void UFlightInstrumentWidget::NativeTick(const FGeometry& MyGeometry, float InDe
 		}
 		if (HeadwindText)
 		{
+			// Menos de medio nudo se muestra como 0: no es viento de cola
+			const bool bTailwind = Head <= -0.5f;
 			HeadwindText->SetText(FText::FromString(FString::Printf(TEXT("%s %.0f KT"),
-				Head >= 0.f ? TEXT("HW") : TEXT("TW"), FMath::Abs(Head))));
-			HeadwindText->SetColorAndOpacity(Head < 0.f ? HudAmber : HudGreen);
+				bTailwind ? TEXT("TW") : TEXT("HW"), FMath::Abs(Head))));
+			HeadwindText->SetColorAndOpacity(bTailwind ? HudAmber : HudGreen);
 		}
 
 		// Flecha: hacia dónde sopla, relativo al morro (arriba = hacia delante)
