@@ -28,7 +28,11 @@ namespace
 void UMainMenuWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
+	SetIsFocusable(true);   // MainMenuGameMode le da el foco al abrir
 
+	if (ControlsButton)     ControlsButton->OnClicked.AddUniqueDynamic(this, &UMainMenuWidget::OnControlsClicked);
+	if (ControlsBackButton) ControlsBackButton->OnClicked.AddUniqueDynamic(this, &UMainMenuWidget::OnControlsBackClicked);
+	
 	PlayButton->OnClicked.AddUniqueDynamic(this, &UMainMenuWidget::OnPlayClicked);
 	WeatherButton->OnClicked.AddUniqueDynamic(this, &UMainMenuWidget::OnWeatherClicked);
 	ScoresButton->OnClicked.AddUniqueDynamic(this, &UMainMenuWidget::OnScoresClicked);
@@ -99,6 +103,19 @@ void UMainMenuWidget::SelectWind(EWindPreset Preset, bool bSave)
 		}
 		WindPresetText->SetText(FText::FromString(Name));   // la separación la da el padding del slot
 	}
+}
+// ---------- CONTROLS ----------
+
+void UMainMenuWidget::OnControlsClicked()
+{
+	ControlsButton->SetSelected(false);
+	MenuSwitcher->SetActiveWidgetIndex(3);
+}
+
+void UMainMenuWidget::OnControlsBackClicked()
+{
+	ControlsBackButton->SetSelected(false);
+	MenuSwitcher->SetActiveWidgetIndex(0);
 }
 
 // ---------- BEST SCORES ----------

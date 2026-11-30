@@ -21,6 +21,7 @@ protected:
 	UPROPERTY(meta=(BindWidget)) UMenuButton* PlayButton;
 	UPROPERTY(meta=(BindWidget)) UMenuButton* WeatherButton;
 	UPROPERTY(meta=(BindWidget)) UMenuButton* ScoresButton;
+	UPROPERTY(meta=(BindWidgetOptional)) UMenuButton* ControlsButton;
 	UPROPERTY(meta=(BindWidget)) UMenuButton* QuitButton;
 	UPROPERTY(meta=(BindWidget)) UWidgetSwitcher* MenuSwitcher;   // 0 = principal, 1 = viento, 2 = récords
 
@@ -44,6 +45,9 @@ protected:
 	UPROPERTY(meta=(BindWidgetOptional)) UTextBlock* BestCenterPts;
 	UPROPERTY(meta=(BindWidgetOptional)) UTextBlock* BestSpeedPts;
 
+	// --- Pantalla CONTROLS ---
+	UPROPERTY(meta=(BindWidgetOptional)) UMenuButton* ControlsBackButton;
+	
 	// --- Franja inferior ---
 	UPROPERTY(meta=(BindWidgetOptional)) UTextBlock* BestScoreText;
 	UPROPERTY(meta=(BindWidgetOptional)) UTextBlock* WindPresetText;
@@ -63,7 +67,9 @@ private:
 	UFUNCTION() void OnScoresClicked();
 	UFUNCTION() void OnScoresBackClicked();
 	UFUNCTION() void OnScoresResetClicked();
-
+	UFUNCTION() void OnControlsClicked();
+	UFUNCTION() void OnControlsBackClicked();
+	
 	void SelectWind(EWindPreset Preset, bool bSave);
 	void RefreshBest();
 	void DisarmReset();
