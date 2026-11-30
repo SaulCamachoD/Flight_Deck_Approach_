@@ -248,4 +248,15 @@ void UFlightInstrumentWidget::NativeTick(const FGeometry& MyGeometry, float InDe
 		GearText->SetColorAndOpacity(bDown ? HudGreen : bWarn ? HudRed : HudAmber);
 		GearText->SetVisibility(!bWarn || bBlink ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
 	}
+	
+	// --- Límite de la zona de aproximación ---
+	if (BoundsText)
+	{
+		const bool bWarnBounds = Aircraft->State == EAircraftState::Airborne
+			&& Aircraft->GetBoundsUsage() > BoundsWarnAt;
+		const bool bBlinkBounds = FMath::Fmod(GetWorld()->GetTimeSeconds(), 0.6f) < 0.4f;
+		BoundsText->SetVisibility(bWarnBounds && bBlinkBounds
+			? ESlateVisibility::HitTestInvisible
+			: ESlateVisibility::Hidden);
+	}
 }

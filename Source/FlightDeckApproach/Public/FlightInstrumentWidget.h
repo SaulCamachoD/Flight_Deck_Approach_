@@ -48,6 +48,10 @@ protected:
 	UPROPERTY(meta=(BindWidgetOptional)) class UImage* VSIBar;
 	UPROPERTY(meta=(BindWidgetOptional)) UTextBlock* SinkRateText;
 	UPROPERTY(meta=(BindWidgetOptional)) UTextBlock* GearText;   
+	UPROPERTY(meta=(BindWidgetOptional)) class UTextBlock* BoundsText;
+	
+	// Desde qué parte del límite avisa (1 = se acabó)
+	UPROPERTY(EditAnywhere, Category="HUD|Bounds") float BoundsWarnAt = 0.85f;
 	// --- Cintas ---
 	UPROPERTY(meta=(BindWidgetOptional)) class UTapeWidget* SpeedTape;
 	UPROPERTY(meta=(BindWidgetOptional)) class UTapeWidget* AltitudeTape;

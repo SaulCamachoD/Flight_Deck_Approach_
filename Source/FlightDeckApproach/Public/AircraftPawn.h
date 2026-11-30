@@ -88,7 +88,8 @@ public:
 	UFUNCTION(BlueprintPure) bool IsGearMoving() const { return GearExtension != (bGearCommandDown ? 1.f : 0.f); }
 	UFUNCTION(BlueprintPure) float GetPitchInput() const { return PitchInput; }
 	UFUNCTION(BlueprintPure) float GetRollInput() const { return RollInput; }
-	
+	// 0 = dentro, 1 = se acabó la zona de aproximación
+	UFUNCTION(BlueprintPure) float GetBoundsUsage() const;
 	virtual FVector GetVelocity() const override { return Velocity; }
 	void SetInstrumentsVisible(bool bVisible);
 	
@@ -196,6 +197,8 @@ protected:
 	// Límites de la aproximación: fuera de aquí el intento termina
 	UPROPERTY(EditAnywhere, Category="Flight|Bounds") float RunwayLengthM = 3000.f;   // pasarla en el aire = fin
 	UPROPERTY(EditAnywhere, Category="Flight|Bounds") float MaxDistanceNM = 7.f;      // radio desde el umbral
+	UPROPERTY(EditAnywhere, Category="Flight|Bounds") float MaxLateralNM = 2.f;       // a cada lado del eje
+	UPROPERTY(EditAnywhere, Category="Flight|Bounds") float MaxAltitudeFt = 3000.f;   // techo
 	UPROPERTY(EditAnywhere, Category="Flight|Bounds") float MinWorldZ = -10000.f;     // cayendo fuera del mapa
 	
 	UPROPERTY(EditDefaultsOnly, Category="UI") TSubclassOf<class UFlightInstrumentWidget> InstrumentsWidgetClass;

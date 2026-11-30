@@ -335,25 +335,26 @@ void AAircraftPawn::CheckStillOnRunway()
     }
 }
 
-void AAircraftPawn::CheckOutOfBounds()
+float AAircraftPawn::GetBoundsUsage() const
 {
-    // Por debajo del mundo: no hubo suelo que nos detuviera
-    if (GetActorLocation().Z < MinWorldZ)
-    {
-        Crash(ECrashReason::OutOfBounds);
-        return;
-    }
-
     const AILSTransmitter* T = ILS ? ILS->GetTransmitter() : nullptr;
-    if (!T) return;
+    if (!T) return 0.f;
 
-    // Espacio de la pista (el del transmisor en el umbral): X = cm pasado el umbral, Y = cm laterales
+    // Espacio de la pista: X = cm pasado el umbral, Y = cm laterales (1 NM = 185200 cm)
     const FVector Local = T->GetActorTransform().InverseTransformPosition(GetActorLocation());
 
-    const bool bPastRunway = Local.X > RunwayLengthM * 100.f;                              // pasó el final sin tocar
-    const bool bTooFar     = FVector2D(Local.X, Local.Y).Size() > MaxDistanceNM * 185200.f; // 1 NM = 185200 cm
+    const float Past     = Local.X / (RunwayLengthM * 100.f);                              // negativo antes del umbral
+    const float Distance = FVector2D(Local.X, Local.Y).Size() / (MaxDistanceNM * 185200.f);
+    const float Lateral  = FMath::Abs(Local.Y) / (MaxLateralNM * 185200.f);
+    const float Altitude = GetAltitudeFeet() / MaxAltitudeFt;
 
-    if (bPastRunway || bTooFar)
+    return FMath::Max(FMath::Max(Past, Distance), FMath::Max(Lateral, Altitude));
+}
+
+void AAircraftPawn::CheckOutOfBounds()
+{
+    // Por debajo del mundo, o fuera de la zona de aproximación
+    if (GetActorLocation().Z < MinWorldZ || GetBoundsUsage() > 1.f)
     {
         Crash(ECrashReason::OutOfBounds);
     }
