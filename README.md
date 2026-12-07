@@ -10,7 +10,7 @@ Fly the approach, fight the crosswind and put the jet down on the numbers.
 ![C++](https://img.shields.io/badge/C%2B%2B-gameplay-00599C?logo=cplusplus)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)
 
-### [⬇ Download the game](https://github.com/SaulCamachoD/Flight_Deck_Approach_/releases/latest)
+### [⬇ Download the game](https://saulcamachod.itch.io/flight-deck-approach)
 
 ![Final approach](Docs/Images/hero.png)
 
